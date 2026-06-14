@@ -1,0 +1,3 @@
+# Alternative to the long-running Docker scheduler service.
+# Run once per day at 08:15 server local time.
+15 8 * * * cd /opt/crypto-ai-opportunity-radar && docker compose -f ops/docker-compose.yml run --rm radar >> logs/cron.log 2>&1

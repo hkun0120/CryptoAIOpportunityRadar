@@ -1,0 +1,9 @@
+[Unit]
+Description=Crypto AI Opportunity Radar daily run
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/crypto-ai-opportunity-radar
+ExecStart=/usr/bin/docker compose -f ops/docker-compose.yml run --rm radar

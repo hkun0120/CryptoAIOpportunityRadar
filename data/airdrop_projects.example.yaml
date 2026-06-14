@@ -1,0 +1,16 @@
+# Copy to data/airdrop_projects.yaml and keep only projects worth tracking.
+projects:
+  - name: Example Protocol
+    category: restaking
+    chain: Ethereum
+    funding: unknown
+    token_status: no_token
+    github_activity: unknown
+    interaction_cost_usd: 20
+    sybil_risk: medium
+    manual_score: 50
+    evidence:
+      - 示例项目，替换成真实项目。
+    next_actions:
+      - 验证融资背景。
+      - 估算主网交互成本。

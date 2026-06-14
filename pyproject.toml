@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-ai-opportunity-radar"
+version = "0.1.0"
+description = "On-chain research radar for crypto opportunities, risk filters, and automated daily reports."
+readme = "README.MD"
+requires-python = ">=3.10"
+dependencies = [
+  "python-dotenv>=1.0.1",
+  "PyYAML>=6.0.1",
+  "requests>=2.31.0",
+]
+
+[project.scripts]
+crypto-radar = "crypto_ai_radar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

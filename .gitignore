@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+reports/
+logs/
+dist/
+build/
+*.egg-info/
+config.yaml
+data/wallets.yaml
+data/airdrop_projects.yaml

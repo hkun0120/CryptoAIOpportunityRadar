@@ -1,0 +1,33 @@
+services:
+  radar:
+    build:
+      context: ..
+    env_file:
+      - path: ../.env
+        required: false
+    volumes:
+      - ../config.yaml:/app/config.yaml:ro
+      - ../data:/app/data
+      - ../reports:/app/reports
+      - ../logs:/app/logs
+    command: ["crypto-radar", "run", "--config", "/app/config.yaml", "--notify"]
+
+  scheduler:
+    build:
+      context: ..
+    env_file:
+      - path: ../.env
+        required: false
+    volumes:
+      - ../config.yaml:/app/config.yaml:ro
+      - ../data:/app/data
+      - ../reports:/app/reports
+      - ../logs:/app/logs
+    command:
+      - /bin/sh
+      - -c
+      - |
+        while true; do
+          crypto-radar run --config /app/config.yaml --notify 2>&1 | tee -a /app/logs/radar.log
+          sleep "$${RUN_INTERVAL_SECONDS:-86400}"
+        done

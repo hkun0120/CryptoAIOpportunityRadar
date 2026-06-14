@@ -1,0 +1,20 @@
+# Copy to data/wallets.yaml and maintain a small, high-quality watchlist.
+# This file is deliberately manual in v1. Use Dune/Arkham exports to update it.
+wallets:
+  - label: example-eth-whale
+    address: "0x0000000000000000000000000000000000000000"
+    type: 巨鲸
+    manual_score: 60
+    tags:
+      - ETH beta
+      - 长周期
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - 示例数据，替换成你真正跟踪的钱包。
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Watchlist placeholder"
+        asset: ETH
+        note: "等待接入 Dune/Arkham 导出。"
