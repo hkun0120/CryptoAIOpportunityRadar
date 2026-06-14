@@ -72,8 +72,8 @@ yields:
     - Avalanche
 
 local_inputs:
-  wallets_file: data/wallets.yaml
-  airdrop_projects_file: data/airdrop_projects.yaml
+  wallets_file: data/wallets.seed.yaml
+  airdrop_projects_file: data/airdrop_projects.seed.yaml
 
 dune:
   enabled: false

@@ -99,7 +99,19 @@ def render_markdown(report: RadarReport) -> str:
     if report.wallets:
         for wallet in report.wallets[:10]:
             label = wallet.get("label") or wallet.get("address")
-            lines.append(f"- {label}：类型 {wallet.get('type', 'unknown')}，手动分 {wallet.get('manual_score')}。")
+            chain = wallet.get("chain", "unknown")
+            tags = ", ".join(wallet.get("tags", [])[:4]) if isinstance(wallet.get("tags"), list) else ""
+            note = ""
+            notes = wallet.get("behavior_notes") or []
+            if notes:
+                note = f" 备注：{notes[0]}"
+            source = wallet.get("source_name")
+            source_url = wallet.get("source_url")
+            source_text = f" 来源：[{source}]({source_url})。" if source and source_url else ""
+            lines.append(
+                f"- {label}：{chain}，类型 {wallet.get('type', 'unknown')}，手动分 {wallet.get('manual_score')}，"
+                f"标签 {tags}。{note}{source_text}"
+            )
     else:
         lines.append("- 未启用。复制 `data/wallets.example.yaml` 为 `data/wallets.yaml` 后维护 20 个以内的高质量钱包。")
     lines.append("")
@@ -107,9 +119,17 @@ def render_markdown(report: RadarReport) -> str:
     lines.append("")
     if report.airdrops:
         for project in report.airdrops[:10]:
+            source = project.get("source_name")
+            source_url = project.get("source_url")
+            evidence = project.get("evidence") or []
+            next_actions = project.get("next_actions") or []
+            source_text = f" 来源：[{source}]({source_url})。" if source and source_url else ""
+            evidence_text = f" 证据：{evidence[0]}" if evidence else ""
+            action_text = f" 下一步：{next_actions[0]}" if next_actions else ""
             lines.append(
                 f"- {project.get('name')}：{project.get('category', 'unknown')} / {project.get('chain', 'unknown')}，"
-                f"手动分 {project.get('manual_score')}，交互成本约 {usd(project.get('interaction_cost_usd'))}。"
+                f"状态 {project.get('status', 'unknown')}，手动分 {project.get('manual_score')}，"
+                f"交互成本约 {usd(project.get('interaction_cost_usd'))}。{evidence_text}{action_text}{source_text}"
             )
     else:
         lines.append("- 未启用。复制 `data/airdrop_projects.example.yaml` 为 `data/airdrop_projects.yaml` 后维护项目清单。")

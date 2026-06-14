@@ -1,0 +1,202 @@
+# Public seed watchlist researched on 2026-06-14.
+# Status can change quickly. Re-check source URLs before spending money.
+projects:
+  - name: Ekiden
+    category: perp_dex
+    chain: Canton Network
+    status: active_testnet
+    funding: unknown
+    token_status: no_token
+    github_activity: unknown
+    interaction_cost_usd: 0
+    sybil_risk: medium
+    manual_score: 82
+    source_name: AirdropAlert
+    source_url: "https://airdropalert.com/airdrops/ekiden-testnet/"
+    evidence:
+      - "AirdropAlert lists Ekiden testnet as active and describes XP, referrals, VIP program, leaderboard and testnet trading."
+      - "No real funds required if staying on testnet; execution time is the main cost."
+    next_actions:
+      - "Join Canton testnet flow, claim faucet funds, make low-risk testnet trades."
+      - "Track XP, referral XP and leaderboard rules weekly."
+      - "Do not deposit mainnet funds until token/reward terms are clearer."
+
+  - name: Meteora
+    category: solana_liquidity
+    chain: Solana
+    status: active_checker
+    funding: established_solana_defi
+    token_status: MET allocation checker live
+    github_activity: unknown
+    interaction_cost_usd: 50
+    sybil_risk: low
+    manual_score: 78
+    source_name: AirdropAlert
+    source_url: "https://airdropalert.com/airdrops/meteora/"
+    evidence:
+      - "AirdropAlert says the official Meteora Season 2 checker is live and users can choose allocation or convert to LP."
+      - "Good for claim/LP decision research rather than fresh blind farming."
+    next_actions:
+      - "Check eligibility only through official Meteora links."
+      - "If converting to LP, model IL, pool depth, fee APR and exit liquidity."
+      - "Record claim/LP decision outcome for future playbooks."
+
+  - name: Base
+    category: L2_ecosystem
+    chain: Base
+    status: potential
+    funding: Coinbase-backed ecosystem
+    token_status: no_token
+    github_activity: active_ecosystem
+    interaction_cost_usd: 20
+    sybil_risk: high
+    manual_score: 76
+    source_name: Airdrops.io / CoinGecko
+    source_url: "https://airdrops.io/?search="
+    evidence:
+      - "Airdrops.io highlighted a Base airdrop playbook in May 2026; CoinGecko also lists Base among anticipated potential airdrops."
+      - "No confirmed token terms; treat this as ecosystem positioning, not guaranteed reward."
+    next_actions:
+      - "Use real activity: bridge, swaps, lending, LP, Farcaster/Base apps; avoid mechanical Sybil patterns."
+      - "Prioritize protocols with product-market fit and low fee leakage."
+      - "Track Coinbase/Base official statements before increasing cost."
+
+  - name: Soneium
+    category: L2_ecosystem
+    chain: Soneium
+    status: open_campaign
+    funding: Sony-backed ecosystem
+    token_status: no_token
+    github_activity: unknown
+    interaction_cost_usd: 10
+    sybil_risk: medium
+    manual_score: 72
+    source_name: CryptoRank
+    source_url: "https://cryptorank.io/drophunting/soneium-activity371"
+    evidence:
+      - "CryptoRank lists Galxe Spotlight by Soneium as open for Jun 1-Jun 30, 2026 and Soneium Score Season 11 as open from Jun 4, 2026."
+      - "Campaign includes gaming, bounty platforms, social and testnet/mainnet style actions."
+    next_actions:
+      - "Complete only official Galxe/Soneium tasks; isolate wallet permissions."
+      - "Estimate value of social/task time before farming aggressively."
+      - "Review Score rules weekly."
+
+  - name: Ritual
+    category: AI_infrastructure
+    chain: Ethereum / Ritual ecosystem
+    status: open_testnet
+    funding: AI infra project
+    token_status: no_token
+    github_activity: unknown
+    interaction_cost_usd: 5
+    sybil_risk: medium
+    manual_score: 70
+    source_name: CryptoRank
+    source_url: "https://cryptorank.io/drophunting/ritual-activity777"
+    evidence:
+      - "CryptoRank lists Ritual testnet for role holders as open from Apr 24, 2026 and Builders Program as open."
+      - "Best suited for users willing to do testnet and builder-oriented tasks."
+    next_actions:
+      - "Check role requirements before spending time."
+      - "Prioritize builder/testnet contributions over low-signal social tasks."
+      - "Document wallet, Discord and GitHub identity consistency for anti-Sybil."
+
+  - name: Ostium
+    category: perp_dex
+    chain: Arbitrum
+    status: active_points
+    funding: unknown
+    token_status: no_token
+    github_activity: unknown
+    interaction_cost_usd: 100
+    sybil_risk: medium
+    manual_score: 69
+    source_name: Ostium / Webopedia
+    source_url: "https://www.ostium.com/blog/introducing-the-ostium-points-program"
+    evidence:
+      - "Ostium's points blog says Season 2 introduced boost windows and weekly asset boosts; Webopedia lists Season 2 as active with weekly points and no fixed end."
+      - "Trading-based farming has fee and loss risk."
+    next_actions:
+      - "Trade only if you already need the exposure or have a clear hedge."
+      - "Use boost windows; avoid volume farming that loses more than expected points."
+      - "Track realized fees, slippage and funding separately."
+
+  - name: Polymarket
+    category: prediction_market
+    chain: Polygon / app-specific
+    status: potential
+    funding: established_prediction_market
+    token_status: no_tradeable_token_on_coingecko
+    github_activity: unknown
+    interaction_cost_usd: 25
+    sybil_risk: high
+    manual_score: 68
+    source_name: CoinGecko / Laika AI
+    source_url: "https://www.coingecko.com/en/coins/polymarket"
+    evidence:
+      - "CoinGecko shows POLY is not available to trade on tracked exchanges; airdrop speculation remains unconfirmed."
+      - "Prediction-market activity is usage-based but can leak value through bad odds and fees."
+    next_actions:
+      - "Only trade markets where you have an actual research edge."
+      - "Keep position sizes small; do not farm volume by taking negative expected value bets."
+      - "Monitor official token or points announcements."
+
+  - name: Backpack
+    category: exchange_wallet
+    chain: Solana / multi-chain
+    status: token_launched_monitor
+    funding: established_exchange_wallet
+    token_status: BP launched
+    github_activity: unknown
+    interaction_cost_usd: 0
+    sybil_risk: low
+    manual_score: 62
+    source_name: CoinDesk / CoinGecko
+    source_url: "https://www.coindesk.com/business/2026/03/23/backpack-launches-bp-token-on-solana-with-25-airdrop-no-insider-allocation"
+    evidence:
+      - "CoinDesk reported BP launched with 25% of supply distributed, primarily via airdrop to existing users."
+      - "Now more useful as a case study/claim monitor than a fresh farming target."
+    next_actions:
+      - "If previously active, verify claim status through official Backpack links."
+      - "Use historical BP distribution mechanics to refine future CEX/wallet points playbooks."
+      - "Do not allocate new capital only for a past airdrop."
+
+  - name: Pacifica
+    category: perp_dex
+    chain: Solana
+    status: verify_before_farming
+    funding: unknown
+    token_status: uncertain
+    github_activity: unknown
+    interaction_cost_usd: 100
+    sybil_risk: high
+    manual_score: 58
+    source_name: DropsTab / Phemex
+    source_url: "https://dropstab.com/coins/pacifica/activities"
+    evidence:
+      - "DropsTab describes weekly Pacifica points based on usage, while Phemex reported a campaign scheduled to end on Feb 5, 2026."
+      - "Because sources conflict, this is a watch-only candidate until official docs confirm current incentives."
+    next_actions:
+      - "Verify current official Pacifica points page before any funded trading."
+      - "If active, cap fee spend and avoid wash trading due to anti-Sybil/slashing risk."
+      - "Prefer observation over farming until rules are clear."
+
+  - name: Lighter
+    category: perp_dex
+    chain: Ethereum L2 / app-specific
+    status: monitor
+    funding: large_2025_raise_reported
+    token_status: LIT exists / post-airdrop dynamics
+    github_activity: unknown
+    interaction_cost_usd: 0
+    sybil_risk: medium
+    manual_score: 55
+    source_name: Airdrops.io / CryptoRank
+    source_url: "https://airdrops.io/blog/the-ultimate-airdrop-tier-list-for-2026/"
+    evidence:
+      - "Airdrops.io highlighted Lighter in its 2026 tier list, while CryptoRank later covered a Lighter airdrop and post-incentive volume decline."
+      - "Likely lower priority now; useful for studying incentive decay after airdrops."
+    next_actions:
+      - "Check whether any new season is active before trading."
+      - "Use as a benchmark for perp-DEX incentive sustainability."
+      - "Do not farm stale points without confirmed reward rules."

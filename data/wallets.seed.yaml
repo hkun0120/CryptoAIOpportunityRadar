@@ -1,0 +1,261 @@
+# Public seed watchlist researched on 2026-06-14.
+# These are not copy-trade instructions. Treat them as clusters to monitor.
+wallets:
+  - label: hyperliquid-0x15b3-macro-perp
+    address: "0x15b325660a1C4a9582a7d834C31119C0CB9e3A42"
+    chain: Ethereum / Hyperliquid
+    type: perp_trader
+    manual_score: 82
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1139"
+    tags:
+      - Hyperliquid
+      - BTC
+      - majors
+      - perp
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Lookonchain described this trader as profitable on Hyperliquid majors and WBTC swing trades."
+      - "Use for directional context only; do not mirror leverage."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "ETH/XRP/SOL/LINK/WBTC"
+        note: "Monitor position changes, not entries alone."
+
+  - label: base-ai-agent-0x20e851
+    address: "0x20e85118f45e08a2ddb9540ca30e703eee150299"
+    chain: Base
+    type: AI_agent_memecoin_trader
+    manual_score: 78
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1064"
+    tags:
+      - Base
+      - AI agents
+      - AIXBT
+      - VIRTUAL ecosystem
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Reported profitable trades across AIXBT, SAINT, VADER, ECHO and SPEC."
+      - "High-risk narrative trader; useful for early sector discovery, not for blind copying."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "AIXBT/SAINT/VADER/ECHO/SPEC"
+        note: "Watch for new Base AI-agent rotations."
+
+  - label: sol-ai16z-zerebro-trader-EGbo
+    address: "EGboTiF5aJL31BBHSjq2UoJw6nUFgsDnvahsh2efJHAF"
+    chain: Solana
+    type: AI_agent_memecoin_trader
+    manual_score: 76
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1069"
+    tags:
+      - Solana
+      - AI agents
+      - ai16z
+      - ZEREBRO
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Reported realized gains across ai16z, ZEREBRO, degenai and ALCH."
+      - "Track sell discipline and whether entries happen before social momentum."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "ai16z/ZEREBRO/degenai/ALCH"
+        note: "Useful for AI-token rotation alerts."
+
+  - label: sol-ai16z-zerebro-whale-DJn
+    address: "DJnHztNmw1H56uYm98PNu5eVZ5yhi9482rZ9zA22TUUz"
+    chain: Solana
+    type: whale_accumulator
+    manual_score: 74
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1068"
+    tags:
+      - Solana
+      - AI agents
+      - large position
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Large AI-agent token accumulator; watch distribution risk when positions move."
+      - "Better used as sell-pressure monitor than entry signal."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "ai16z/ZEREBRO"
+        note: "Alert on CEX deposits or large token transfers."
+
+  - label: sol-meme-mundi-trader-Chbk
+    address: "Chbkocicvare18YDjKYRSXNC1AdUNzKtV5n1ZCxGYSMQ"
+    chain: Solana
+    type: memecoin_trader
+    manual_score: 70
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1029"
+    tags:
+      - Solana
+      - MEMEcoin
+      - Mundi
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Reported early Mundi entry; very high variance."
+      - "Only monitor for clustering with other smart wallets."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "Mundi"
+        note: "High-risk Solana meme signal."
+
+  - label: sol-meme-uro-rif-trader-2cy
+    address: "2cyYy2zPyThCJAVcD4JhqnTWnsTVSVJe55Gw3NrPKBf8"
+    chain: Solana
+    type: memecoin_trader
+    manual_score: 70
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1029"
+    tags:
+      - Solana
+      - MEMEcoin
+      - URO
+      - RIF
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Reported URO/RIF rotation from small capital to seven-figure profit."
+      - "Use only as early token discovery input."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "URO/RIF"
+        note: "Check whether new buys overlap with other watched wallets."
+
+  - label: sol-meme-wif-pnut-trader-3cBB
+    address: "3cBB2ZyoNy8YEquSSzR2Rpggp9vcrfz4NcbCKHp7BzvT"
+    chain: Solana
+    type: memecoin_trader
+    manual_score: 70
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1029"
+    tags:
+      - Solana
+      - MEMEcoin
+      - WIF
+      - PNUT
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Reported strong WIF and PNUT outcomes."
+      - "Good candidate for sell-flow and rotation monitoring."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "WIF/PNUT"
+        note: "High-risk Solana meme signal."
+
+  - label: sol-meme-pnut-hima-trader-GmM
+    address: "GmM5UFm8xu6TnZD7avwYcQ1zq25hD5yvHfYyAksHu9vB"
+    chain: Solana
+    type: memecoin_trader
+    manual_score: 68
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1029"
+    tags:
+      - Solana
+      - MEMEcoin
+      - PNUT
+      - HIMA
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Reported multiple profitable Solana meme catches in a short window."
+      - "Very short-cycle trader; stale alerts decay fast."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "PNUT/HIMA/ProjectSid/RIPETH"
+        note: "Require same-day verification before acting."
+
+  - label: sol-meme-million-plus-cluster-DfMx
+    address: "DfMxre4cKmvogbLrPigxmibVTTQDuzjdXojWzjCXXhzj"
+    chain: Solana
+    type: memecoin_trader
+    manual_score: 67
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1029"
+    tags:
+      - Solana
+      - MEMEcoin
+      - cluster
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Part of Lookonchain's four-wallet million-plus Solana meme trader cluster."
+      - "Use with the cluster, not standalone."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "Solana memes"
+        note: "Cluster alert only."
+
+  - label: sol-meme-million-plus-cluster-CWvd
+    address: "CWvdyvKHEu8Z6QqGraJT3sLPyp9bJfFhoXcxUYRKC8ou"
+    chain: Solana
+    type: memecoin_trader
+    manual_score: 67
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1029"
+    tags:
+      - Solana
+      - MEMEcoin
+      - cluster
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Part of Lookonchain's four-wallet million-plus Solana meme trader cluster."
+      - "Use with the cluster, not standalone."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "Solana memes"
+        note: "Cluster alert only."
+
+  - label: sol-meme-two-day-490x-3wj
+    address: "3wj7ajoFkDWru2m3icULwe2JrCPht6f93NkNWKJwyBoG"
+    chain: Solana
+    type: memecoin_trader
+    manual_score: 65
+    source_name: Lookonchain
+    source_url: "https://www.lookonchain.com/articles/1029"
+    tags:
+      - Solana
+      - MEMEcoin
+      - short cycle
+    historical_win_rate: null
+    average_holding_days: null
+    max_drawdown_after_buy: null
+    behavior_notes:
+      - "Reported very short-cycle high multiple trade; highest false-positive risk."
+      - "Use as research input only."
+    recent_actions:
+      - time: "2026-06-14"
+        action: "Added to seed watchlist"
+        asset: "Solana memes"
+        note: "Needs tight liquidity/rug filters."
