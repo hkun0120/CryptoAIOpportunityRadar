@@ -14,6 +14,7 @@ def build_rules_summary(
     yields: list[YieldOpportunity],
     wallets: list[dict[str, Any]],
     airdrops: list[dict[str, Any]],
+    high_yields: list[YieldOpportunity] | None = None,
 ) -> tuple[str, list[str]]:
     best_funding = [item for item in funding if item.final_decision in {"小仓试错", "观察"}][:3]
     best_yields = [item for item in yields if item.final_decision in {"小仓试错", "观察"}][:3]
@@ -35,6 +36,12 @@ def build_rules_summary(
         lines.append(
             f"收益池优先看 {item.project}/{item.symbol}：APY {item.apy_pct:.2f}%，"
             f"TVL {usd(item.tvl_usd)}，建议 {item.final_decision}。"
+        )
+    if high_yields:
+        item = high_yields[0]
+        lines.append(
+            f"高收益观察榜优先复核 {item.project}/{item.symbol}：APY {item.apy_pct:.2f}%，"
+            f"TVL {usd(item.tvl_usd)}，风险分 {item.risk_score}。这类机会默认只观察，不直接执行。"
         )
     if top_wallets:
         lines.append(f"钱包画像 watchlist 已加载 {len(wallets)} 个，最高分：{top_wallets[0].get('label') or top_wallets[0].get('address')}。")
@@ -90,6 +97,7 @@ def maybe_llm_summary(config: dict[str, Any], report_payload: dict[str, Any], fa
         "market": report_payload.get("market", {}),
         "funding_top": report_payload.get("funding", [])[:8],
         "yields_top": report_payload.get("yields", [])[:8],
+        "high_yields_top": report_payload.get("high_yields", [])[:8],
         "wallets_top": report_payload.get("wallets", [])[:5],
         "airdrops_top": report_payload.get("airdrops", [])[:5],
     }

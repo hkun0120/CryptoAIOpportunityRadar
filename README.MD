@@ -232,6 +232,7 @@ final_decision
 - 市场温度计：抓 BTC/ETH/BNB/SOL 价格、稳定币总供应和 7 日变化、主要链 TVL 7 日变化、协议收入变化。
 - Funding Scanner：抓 Hyperliquid 永续合约 mark price、funding、OI、24h volume、premium，计算年化 funding、流动性分、风险分和人工确认建议。
 - 收益池榜：抓 DeFiLlama yields，按 APY、TVL、稳定币属性、无常损失、协议白名单、凭证复杂度做风险过滤。
+- 高收益观察榜：单独筛 8%+ APY 机会，默认只给“观察”，用于发现线索，不和保守稳定币收益池混在一起。
 - 风险过滤器：报告内固定输出 10 个复核问题，所有机会只允许输出“观察 / 小仓试错 / 放弃”。
 - LLM 总结：可接 OpenAI-compatible API；没有 API key 时自动使用规则摘要。
 - Smart Money / 空投项目：先用本地 YAML watchlist 管理，后续可通过 Dune 查询或 Arkham 导出补数据。
@@ -253,6 +254,12 @@ crypto-radar run --config config.yaml --no-llm --print
 
 - `reports/latest.md`
 - `reports/latest.json`
+
+报告读法：
+
+- `收益池榜` 是保守收益池，偏稳定币、偏大 TVL、偏白名单协议，5% 左右很正常。
+- `高收益观察榜` 是 8%+ APY 线索池，收益更高，但通常有补贴、低流动性、复杂凭证、非稳定币敞口或合约权限风险。
+- `Funding 榜` 是资金费率异常机会，不是无风险套利，必须人工确认现货对冲、滑点、保证金和极端行情风险。
 
 如果暂时不想安装包，也可以用：
 

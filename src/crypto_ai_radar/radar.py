@@ -10,7 +10,7 @@ from crypto_ai_radar.collectors.local_files import load_airdrop_projects, load_w
 from crypto_ai_radar.llm import attach_llm_summary, build_rules_summary
 from crypto_ai_radar.market import build_market_state
 from crypto_ai_radar.models import RadarReport, SourceStatus
-from crypto_ai_radar.scoring import rank_funding, rank_yields
+from crypto_ai_radar.scoring import rank_funding, rank_high_yields, rank_yields
 from crypto_ai_radar.utils import now_in_timezone
 
 
@@ -74,6 +74,7 @@ def run_radar(config: dict[str, Any], use_llm: bool = True) -> RadarReport:
 
     funding = rank_funding(funding_rows, config.get("funding", {}))
     yields = rank_yields(yield_rows, config.get("yields", {}))
+    high_yields = rank_high_yields(yield_rows, config.get("yield_hunting", {}))
 
     wallets, wallet_detail = load_wallets(config.get("local_inputs", {}).get("wallets_file", "data/wallets.yaml"))
     statuses.append(SourceStatus("Wallet watchlist", bool(wallets), wallet_detail))
@@ -96,7 +97,7 @@ def run_radar(config: dict[str, Any], use_llm: bool = True) -> RadarReport:
             statuses.append(SourceStatus("Dune", False, f"{dune_config.get('api_key_env', 'DUNE_API_KEY')} is empty"))
 
     market = build_market_state(prices, price_assets, stablecoins, chain_tvl, revenue, funding)
-    summary, traps = build_rules_summary(market, funding, yields, wallets, airdrops)
+    summary, traps = build_rules_summary(market, funding, yields, wallets, airdrops, high_yields)
 
     generated_at = now_in_timezone(config.get("timezone", "Asia/Shanghai")).strftime("%Y-%m-%d %H:%M:%S %Z")
     report = RadarReport(
@@ -104,6 +105,7 @@ def run_radar(config: dict[str, Any], use_llm: bool = True) -> RadarReport:
         market=market,
         funding=funding,
         yields=yields,
+        high_yields=high_yields,
         wallets=wallets,
         airdrops=airdrops,
         external_signals=external_signals,

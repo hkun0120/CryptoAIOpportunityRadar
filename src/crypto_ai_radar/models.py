@@ -55,6 +55,7 @@ class RadarReport:
     market: dict[str, Any]
     funding: list[FundingOpportunity]
     yields: list[YieldOpportunity]
+    high_yields: list[YieldOpportunity]
     wallets: list[dict[str, Any]]
     airdrops: list[dict[str, Any]]
     external_signals: list[dict[str, Any]]
@@ -68,6 +69,7 @@ class RadarReport:
             "market": self.market,
             "funding": [asdict(item) for item in self.funding],
             "yields": [asdict(item) for item in self.yields],
+            "high_yields": [asdict(item) for item in self.high_yields],
             "wallets": self.wallets,
             "airdrops": self.airdrops,
             "external_signals": self.external_signals,

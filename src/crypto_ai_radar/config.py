@@ -67,6 +67,15 @@ DEFAULT_CONFIG: dict[str, Any] = {
         ],
         "allow_chains": ["Ethereum", "Arbitrum", "Base", "Optimism", "Solana", "BSC", "Polygon", "Avalanche"],
     },
+    "yield_hunting": {
+        "max_results": 20,
+        "min_tvl_usd": 1_000_000,
+        "min_apy_pct": 8.0,
+        "max_apy_pct": 80.0,
+        "stablecoin_focus": False,
+        "force_observe": True,
+        "allow_chains": ["Ethereum", "Arbitrum", "Base", "Optimism", "Solana", "BSC", "Polygon", "Avalanche"],
+    },
     "local_inputs": {
         "wallets_file": "data/wallets.yaml",
         "airdrop_projects_file": "data/airdrop_projects.yaml",

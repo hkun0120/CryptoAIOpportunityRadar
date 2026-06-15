@@ -226,6 +226,44 @@ def rank_yields(pools: list[dict[str, Any]], config: dict[str, Any]) -> list[Yie
     return scored[: int(config.get("max_results", 20))]
 
 
+def rank_high_yields(pools: list[dict[str, Any]], config: dict[str, Any]) -> list[YieldOpportunity]:
+    allowed_chains = {str(item) for item in config.get("allow_chains", [])}
+    stablecoin_focus = bool(config.get("stablecoin_focus", False))
+    min_tvl = safe_float(config.get("min_tvl_usd"), 1_000_000)
+    min_apy = safe_float(config.get("min_apy_pct"), 8.0)
+    max_apy = safe_float(config.get("max_apy_pct"), 80.0)
+
+    filtered = []
+    for pool in pools:
+        if allowed_chains and str(pool.get("chain")) not in allowed_chains:
+            continue
+        if stablecoin_focus and not pool.get("stablecoin"):
+            continue
+        if bool(pool.get("outlier")):
+            continue
+        tvl = safe_float(pool.get("tvlUsd"))
+        apy = safe_float(pool.get("apy"))
+        if tvl < min_tvl or apy < min_apy or apy > max_apy:
+            continue
+        filtered.append(pool)
+
+    deduped: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for pool in filtered:
+        key = (str(pool.get("project")), str(pool.get("chain")), str(pool.get("symbol")))
+        existing = deduped.get(key)
+        if existing is None or safe_float(pool.get("tvlUsd")) > safe_float(existing.get("tvlUsd")):
+            deduped[key] = pool
+
+    scored = [score_yield_pool(pool, config) for pool in deduped.values()]
+    if bool(config.get("force_observe", True)):
+        for item in scored:
+            if item.final_decision == "小仓试错":
+                item.final_decision = "观察"
+            item.main_risks = ["高收益观察池，必须人工复核后再考虑"] + item.main_risks[:3]
+    scored.sort(key=lambda item: (item.risk_score, -item.apy_pct, -item.tvl_usd))
+    return scored[: int(config.get("max_results", 20))]
+
+
 def decision_rank(decision: str) -> int:
     order = {"小仓试错": 0, "观察": 1, "放弃": 2}
     return order.get(decision, 9)

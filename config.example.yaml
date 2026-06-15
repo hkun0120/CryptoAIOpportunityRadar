@@ -71,6 +71,23 @@ yields:
     - Polygon
     - Avalanche
 
+yield_hunting:
+  max_results: 20
+  min_tvl_usd: 1000000
+  min_apy_pct: 8.0
+  max_apy_pct: 80.0
+  stablecoin_focus: false
+  force_observe: true
+  allow_chains:
+    - Ethereum
+    - Arbitrum
+    - Base
+    - Optimism
+    - Solana
+    - BSC
+    - Polygon
+    - Avalanche
+
 local_inputs:
   wallets_file: data/wallets.seed.yaml
   airdrop_projects_file: data/airdrop_projects.seed.yaml

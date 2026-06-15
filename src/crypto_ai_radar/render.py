@@ -46,6 +46,13 @@ def render_markdown(report: RadarReport) -> str:
     for item in report.traps[:3]:
         lines.append(f"- {item}")
     lines.append("")
+    lines.append("## 怎么读")
+    lines.append("")
+    lines.append("- 保守收益池榜：偏稳定币、偏大 TVL、偏白名单协议，5% 左右很正常，目标是低回撤和建立系统能力。")
+    lines.append("- 高收益观察榜：8%+ APY 的线索池，收益更高但通常伴随补贴、低流动性、复杂凭证、非稳定币敞口或合约风险。默认只观察。")
+    lines.append("- Funding 榜：看资金费率异常，不等于无风险套利；必须人工确认现货对冲、滑点、保证金和极端行情风险。")
+    lines.append("- 建议含义：观察=加入跟踪；小仓试错=人工复核后才允许极小仓；放弃=当前风险/流动性不达标。")
+    lines.append("")
     lines.append("## Funding 榜")
     lines.append("")
     lines.append("| Symbol | Funding/小时 | 年化 | OI | 24h成交额 | 风险分 | 建议 | 对冲方向 |")
@@ -71,6 +78,20 @@ def render_markdown(report: RadarReport) -> str:
         )
     if not report.yields:
         lines.append("| n/a | n/a | n/a | n/a | n/a | n/a | 暂无达到阈值的收益池 | n/a |")
+    lines.append("")
+    lines.append("## 高收益观察榜")
+    lines.append("")
+    lines.append("| Project | Chain | Symbol | APY | TVL | Stable | 风险分 | 建议 | 主要风险 |")
+    lines.append("|---|---|---|---:|---:|---|---:|---|---|")
+    for item in report.high_yields:
+        risks = "; ".join(item.main_risks[:3])
+        stable_text = "是" if item.stablecoin else "否"
+        lines.append(
+            f"| {item.project} | {item.chain} | {item.symbol} | {item.apy_pct:.2f}% | {usd(item.tvl_usd)} | "
+            f"{stable_text} | {item.risk_score:.1f} | {item.final_decision} | {risks} |"
+        )
+    if not report.high_yields:
+        lines.append("| n/a | n/a | n/a | n/a | n/a | n/a | n/a | 暂无达到阈值的高收益池 | n/a |")
     lines.append("")
     lines.append("## 稳定币与链 TVL")
     lines.append("")
